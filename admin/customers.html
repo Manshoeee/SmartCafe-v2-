@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#12100d">
+  <title>Pelanggan · SmartCafe Admin</title>
+  <link rel="preload" href="../assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body id="adminCustomersView" class="admin-body">
+  <div class="admin-wrapper" data-admin-page="customers" data-admin-title="Pelanggan" data-admin-sub="Akun & belanja">
+    <div class="admin-content">
+      <section class="admin-card">
+        <div class="admin-card__head admin-card__head--stack">
+          <div>
+            <h2>Pelanggan terdaftar</h2>
+            <p>Akun opsional dari halaman masuk, beserta nilai pesanan yang tercatat.</p>
+          </div>
+          <div class="admin-filters">
+            <div class="admin-search">
+              <label class="sr-only" for="adminCustomerSearch">Cari pelanggan</label>
+              <input type="search" id="adminCustomerSearch" placeholder="Cari nama, email, atau telepon" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Inisial</th>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>WhatsApp</th>
+                <th>Pesanan</th>
+                <th>Total belanja</th>
+              </tr>
+            </thead>
+            <tbody id="adminCustomersTableBody">
+              <tr><td colspan="6" class="admin-empty">Memuat pelanggan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/admin-layout.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

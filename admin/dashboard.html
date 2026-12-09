@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#12100d">
+  <title>Ringkasan · SmartCafe Admin</title>
+  <link rel="preload" href="../assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body id="adminDashboardView" class="admin-body">
+  <div class="admin-wrapper" data-admin-page="dashboard" data-admin-title="Ringkasan" data-admin-sub="Operasional bar" data-admin-action="link" data-admin-href="products.html" data-admin-label="Tambah menu">
+    <div class="admin-content">
+      <section class="admin-stats" aria-label="Ringkasan operasional">
+        <article class="admin-stat">
+          <p class="admin-label">Total pesanan</p>
+          <strong class="admin-stat__value" id="statTotalOrders">0</strong>
+          <small class="admin-stat__note">Tersimpan di perangkat ini</small>
+        </article>
+        <article class="admin-stat">
+          <p class="admin-label">Nilai pesanan</p>
+          <strong class="admin-stat__value admin-stat__value--money" id="statTotalRevenue">Rp0</strong>
+          <small class="admin-stat__note">Tanpa pesanan yang dibatalkan</small>
+        </article>
+        <article class="admin-stat">
+          <p class="admin-label">Pelanggan terdaftar</p>
+          <strong class="admin-stat__value" id="statTotalCustomers">0</strong>
+          <small class="admin-stat__note">Akun dari halaman masuk</small>
+        </article>
+        <article class="admin-stat">
+          <p class="admin-label">Perlu diproses</p>
+          <strong class="admin-stat__value" id="statPendingOrders">0</strong>
+          <small class="admin-stat__note">Konfirmasi sampai seduh</small>
+        </article>
+      </section>
+
+      <section class="admin-card">
+        <div class="admin-card__head">
+          <div>
+            <h2>Pesanan terbaru</h2>
+            <p>Enam slip terakhir dari perangkat ini.</p>
+          </div>
+          <a class="admin-link" href="orders.html">Semua pesanan</a>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Pesanan</th>
+                <th>Pelanggan</th>
+                <th>Cara terima</th>
+                <th>Item</th>
+                <th>Total &amp; bayar</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="recentOrdersTableBody">
+              <tr><td colspan="7" class="admin-empty">Memuat pesanan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="admin-grid-2">
+        <section class="admin-card">
+          <div class="admin-card__head">
+            <div>
+              <h2>Pintasan</h2>
+              <p>Pekerjaan yang paling sering dibuka.</p>
+            </div>
+          </div>
+          <div class="admin-shortcuts">
+            <a href="orders.html"><strong>Atur status pesanan</strong><span>Konfirmasi, seduh, siap, selesai.</span></a>
+            <a href="products.html"><strong>Perbarui menu</strong><span>Harga, stok, dan ketersediaan.</span></a>
+            <a href="vouchers.html"><strong>Buat voucher</strong><span>Kode potongan untuk pelanggan.</span></a>
+            <a href="customers.html"><strong>Lihat pelanggan</strong><span>Akun dan total belanja.</span></a>
+          </div>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card__head">
+            <div>
+              <h2>Catatan bar</h2>
+              <p>Hal yang perlu diingat saat mengelola demo ini.</p>
+            </div>
+          </div>
+          <ul class="admin-notes">
+            <li>Semua data tinggal di browser ini. Menghapus data situs akan mengembalikan menu ke contoh awal.</li>
+            <li>Membatalkan pesanan dari halaman ini mengembalikan stok menu yang dipesan.</li>
+            <li>Voucher dihitung dari subtotal sebelum ongkir. Satu pesanan memakai satu kode.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="adminOrderDetailModal" aria-hidden="true">
+    <div class="modal__scrim" onclick="closeModal('adminOrderDetailModal')"></div>
+    <div class="modal__panel admin-modal__panel admin-modal__panel--wide" role="dialog" aria-modal="true" aria-label="Rincian pesanan">
+      <button type="button" class="modal-close-btn admin-modal__close" onclick="closeModal('adminOrderDetailModal')" aria-label="Tutup">&times;</button>
+      <div id="adminOrderDetailContent"></div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/admin-layout.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#12100d">
+  <title>Voucher · SmartCafe Admin</title>
+  <link rel="preload" href="../assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body id="adminVouchersView" class="admin-body">
+  <div class="admin-wrapper" data-admin-page="vouchers" data-admin-title="Voucher" data-admin-sub="Kode & potongan" data-admin-action="voucher">
+    <div class="admin-content">
+      <section class="admin-card">
+        <div class="admin-card__head">
+          <div>
+            <h2>Voucher aktif</h2>
+            <p>Kode yang bisa dipakai pelanggan saat checkout. Satu pesanan memakai satu kode.</p>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Diskon</th>
+                <th>Minimum</th>
+                <th>Maksimum</th>
+                <th>Berlaku sampai</th>
+                <th>Aktif</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminVouchersTableBody">
+              <tr><td colspan="7" class="admin-empty">Memuat voucher.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal" id="voucherModal" aria-hidden="true">
+    <div class="modal__scrim" onclick="closeModal('voucherModal')"></div>
+    <div class="modal__panel admin-modal__panel" role="dialog" aria-modal="true" aria-labelledby="voucherModalTitle">
+      <button type="button" class="modal-close-btn admin-modal__close" onclick="closeModal('voucherModal')" aria-label="Tutup">&times;</button>
+      <h2 id="voucherModalTitle">Tambah voucher</h2>
+      <p class="admin-modal__sub">Voucher dihitung dari subtotal sebelum ongkir.</p>
+
+      <form class="admin-form" id="voucherForm">
+        <input type="hidden" id="voucherOriginalCode">
+        <div class="admin-form__grid">
+          <div class="field">
+            <label for="voucherCode">Kode</label>
+            <input type="text" id="voucherCode" placeholder="KOPI10" maxlength="20" style="text-transform:uppercase" required>
+          </div>
+          <div class="field">
+            <label for="voucherType">Jenis</label>
+            <select id="voucherType" required>
+              <option value="percent">Persentase</option>
+              <option value="fixed">Nominal tetap</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="admin-form__grid admin-form__grid--3">
+          <div class="field">
+            <label for="voucherDiscount">Nilai</label>
+            <input type="number" id="voucherDiscount" placeholder="10" min="1" required>
+          </div>
+          <div class="field">
+            <label for="voucherMinOrder">Minimum belanja</label>
+            <input type="number" id="voucherMinOrder" placeholder="50000" min="0" step="5000" required>
+          </div>
+          <div class="field">
+            <label for="voucherMaxDiscount">Maksimum potongan</label>
+            <input type="number" id="voucherMaxDiscount" placeholder="15000" min="1000" step="5000" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="voucherExpiry">Berlaku sampai</label>
+          <input type="date" id="voucherExpiry" required>
+        </div>
+
+        <div class="field">
+          <label for="voucherDescription">Deskripsi</label>
+          <textarea id="voucherDescription" rows="2" placeholder="Contoh: diskon 10% untuk semua kopi."></textarea>
+        </div>
+
+        <div class="admin-form__checks">
+          <label class="admin-check"><input type="checkbox" id="voucherActive" checked><span>Voucher aktif</span></label>
+        </div>
+
+        <div class="admin-form__actions">
+          <button type="button" class="text-action" onclick="closeModal('voucherModal')">Batal</button>
+          <button type="submit" class="button">Simpan voucher</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/admin-layout.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#12100d">
+  <title>Pesanan · SmartCafe Admin</title>
+  <link rel="preload" href="../assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body id="adminOrdersView" class="admin-body">
+  <div class="admin-wrapper" data-admin-page="orders" data-admin-title="Pesanan" data-admin-sub="Antrean & pembayaran">
+    <div class="admin-content">
+      <section class="admin-card">
+        <div class="admin-card__head admin-card__head--stack">
+          <div>
+            <h2>Semua pesanan</h2>
+            <p>Ubah status produksi dan tandai pembayaran yang sudah masuk.</p>
+          </div>
+          <div class="admin-filters">
+            <div class="admin-search">
+              <label class="sr-only" for="adminOrderSearch">Cari pesanan</label>
+              <input type="search" id="adminOrderSearch" placeholder="Cari nomor, nama, atau telepon" autocomplete="off">
+            </div>
+            <div class="admin-select-wrap">
+              <label class="sr-only" for="adminOrderFilter">Filter status</label>
+              <select id="adminOrderFilter" class="admin-select">
+                <option value="all">Semua status</option>
+                <option value="Menunggu Konfirmasi">Menunggu konfirmasi</option>
+                <option value="Pesanan Diterima">Pesanan diterima</option>
+                <option value="Sedang Diproses">Sedang diproses</option>
+                <option value="Siap Diambil">Siap diambil</option>
+                <option value="Sedang Diantar">Sedang diantar</option>
+                <option value="Selesai">Selesai</option>
+                <option value="Dibatalkan">Dibatalkan</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap admin-table-wrap--wide">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Pesanan</th>
+                <th>Pelanggan</th>
+                <th>Cara terima</th>
+                <th>Isi</th>
+                <th>Total</th>
+                <th>Pembayaran</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTableBody">
+              <tr><td colspan="8" class="admin-empty">Memuat pesanan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal" id="adminOrderDetailModal" aria-hidden="true">
+    <div class="modal__scrim" onclick="closeModal('adminOrderDetailModal')"></div>
+    <div class="modal__panel admin-modal__panel admin-modal__panel--wide" role="dialog" aria-modal="true" aria-label="Rincian pesanan">
+      <button type="button" class="modal-close-btn admin-modal__close" onclick="closeModal('adminOrderDetailModal')" aria-label="Tutup">&times;</button>
+      <div id="adminOrderDetailContent"></div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/admin-layout.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#12100d">
+  <title>Menu · SmartCafe Admin</title>
+  <link rel="preload" href="../assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body id="adminProductsView" class="admin-body">
+  <div class="admin-wrapper" data-admin-page="products" data-admin-title="Menu" data-admin-sub="Katalog & stok" data-admin-action="product">
+    <div class="admin-content">
+      <section class="admin-card">
+        <div class="admin-card__head admin-card__head--stack">
+          <div>
+            <h2>Katalog minuman</h2>
+            <p>Ubah harga, stok, foto, dan status jual tanpa menyentuh kode.</p>
+          </div>
+          <div class="admin-filters">
+            <div class="admin-search">
+              <label class="sr-only" for="adminProductSearch">Cari menu</label>
+              <input type="search" id="adminProductSearch" placeholder="Cari nama atau deskripsi" autocomplete="off">
+            </div>
+            <div class="admin-select-wrap">
+              <label class="sr-only" for="adminProductCatFilter">Filter kategori</label>
+              <select id="adminProductCatFilter" class="admin-select">
+                <option value="all">Semua kategori</option>
+                <option value="espresso">Espresso</option>
+                <option value="coffee-milk">Coffee milk</option>
+                <option value="signature">Signature</option>
+                <option value="manual-brew">Manual brew</option>
+                <option value="non-coffee">Non-coffee</option>
+                <option value="tea">Tea</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Menu</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Stok</th>
+                <th>Jual</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTableBody">
+              <tr><td colspan="7" class="admin-empty">Memuat menu.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal__scrim" onclick="closeModal('productModal')"></div>
+    <div class="modal__panel admin-modal__panel" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <button type="button" class="modal-close-btn admin-modal__close" onclick="closeModal('productModal')" aria-label="Tutup">&times;</button>
+      <h2 id="productModalTitle">Tambah menu</h2>
+      <p class="admin-modal__sub">Semua perubahan disimpan di browser ini.</p>
+
+      <form class="admin-form" id="productForm">
+        <input type="hidden" id="productId">
+        <div class="field">
+          <label for="productName">Nama menu</label>
+          <input type="text" id="productName" placeholder="Contoh: Caramel macchiato" required>
+        </div>
+
+        <div class="admin-form__grid admin-form__grid--3">
+          <div class="field">
+            <label for="productCategory">Kategori</label>
+            <select id="productCategory" required>
+              <option value="espresso">Espresso</option>
+              <option value="coffee-milk">Coffee milk</option>
+              <option value="manual-brew">Manual brew</option>
+              <option value="signature">Signature</option>
+              <option value="non-coffee">Non-coffee</option>
+              <option value="tea">Tea</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="productPrice">Harga (Rp)</label>
+            <input type="number" id="productPrice" placeholder="28000" min="1000" step="500" required>
+          </div>
+          <div class="field">
+            <label for="productStock">Stok</label>
+            <input type="number" id="productStock" placeholder="24" min="0" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="productImage">Foto</label>
+          <input type="text" id="productImage" placeholder="assets/img/menu/espresso.jpg">
+          <p class="field-hint">Pakai path lokal seperti <code>assets/img/menu/espresso.jpg</code> atau URL gambar.</p>
+        </div>
+
+        <div class="field">
+          <label for="productDescription">Deskripsi</label>
+          <textarea id="productDescription" rows="3" placeholder="Aroma, rasa, dan cara penyajian."></textarea>
+        </div>
+
+        <div class="admin-form__checks">
+          <label class="admin-check"><input type="checkbox" id="productPopular"><span>Tandai populer</span></label>
+          <label class="admin-check"><input type="checkbox" id="productAvailable" checked><span>Tersedia untuk dijual</span></label>
+        </div>
+
+        <div class="admin-form__actions">
+          <button type="button" class="text-action" onclick="closeModal('productModal')">Batal</button>
+          <button type="submit" class="button">Simpan menu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/admin-layout.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
