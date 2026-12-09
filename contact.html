@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hubungi SmartCafe untuk pertanyaan menu, pesanan, atau kerja sama kedai.">
+  <meta name="theme-color" content="#12100d">
+  <title>Kontak Â· SmartCafe</title>
+  <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <div data-site-header></div>
+
+  <main class="page shell" id="main">
+    <header class="page-head">
+      <h1>Bicara dengan kami.</h1>
+      <p>Pertanyaan menu, pesanan yang belum sampai, atau ide kerja sama. Kami membaca semuanya.</p>
+    </header>
+
+    <div class="contact-layout">
+      <section class="contact-panel reveal" data-reveal>
+        <h2>Kirim pesan.</h2>
+        <p>Formulir ini contoh untuk demo. Pesan tidak dikirim ke server, tetapi kamu bisa melihat alurnya.</p>
+        <form class="contact-form" id="contactForm">
+          <div class="field-row">
+            <div class="field">
+              <label for="contactName">Nama</label>
+              <input type="text" id="contactName" name="name" placeholder="Nama kamu" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" name="email" placeholder="nama@email.com" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="contactTopic">Topik</label>
+            <select id="contactTopic" name="topic" required>
+              <option value="">Pilih topik</option>
+              <option value="Menu dan pesanan">Menu dan pesanan</option>
+              <option value="Kerja sama kedai">Kerja sama kedai</option>
+              <option value="Catering dan acara">Catering dan acara</option>
+              <option value="Masukan layanan">Masukan layanan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="contactMessage">Pesan</label>
+            <textarea id="contactMessage" name="message" placeholder="Tulis pesanmu" required></textarea>
+          </div>
+          <button type="submit" class="button button--block">Kirim pesan</button>
+        </form>
+      </section>
+
+      <aside class="contact-info reveal" data-reveal>
+        <h2>Atau datang langsung.</h2>
+        <p>Bar buka setiap hari. Kalau sedang ramai, pesan dari meja lewat menu digital.</p>
+        <dl class="contact-list">
+          <div class="reveal" data-reveal><dt>Alamat</dt>
+            <dd>Jl. Kopi Nusantara No. 42, Kebayoran Baru, Jakarta Selatan</dd>
+          </div>
+          <div class="reveal" data-reveal><dt>Telepon</dt>
+            <dd><a href="tel:+6281234567890">+62 812-3456-7890</a></dd>
+          </div>
+          <div class="reveal" data-reveal><dt>Email</dt>
+            <dd><a href="mailto:hello@smartcafe.id">hello@smartcafe.id</a></dd>
+          </div>
+          <div class="reveal" data-reveal><dt>Jam buka</dt>
+            <dd>Seninâ€“Jumat 08.00â€“22.00<br>Sabtuâ€“Minggu 08.00â€“23.00</dd>
+          </div>
+        </dl>
+        <div class="contact-aside reveal" data-reveal>
+          <p>Untuk pesanan yang sudah dibuat, buka halaman pesanan. Nomor pesanan adalah cara tercepat kami menemukan slipmu.</p>
+          <a class="text-action" href="orders.html">Buka halaman pesanan</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="photo-strip reveal" data-reveal aria-label="Suasana kedai">
+      <figure><img src="assets/img/atmosphere/barista.jpg" alt="Barista menuang susu" width="1600" height="1200" loading="lazy"></figure>
+      <figure><img src="assets/img/atmosphere/table.jpg" alt="Cangkir kopi di atas meja" width="1600" height="1200" loading="lazy"></figure>
+      <figure><img src="assets/img/atmosphere/espresso-bar.jpg" alt="Bar espresso di ruang gelap" width="1600" height="1200" loading="lazy"></figure>
+      <figure><img src="assets/img/atmosphere/cafe-interior.jpg" alt="Interior kedai kopi" width="1600" height="1200" loading="lazy"></figure>
+    </div>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/order-ui.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
+

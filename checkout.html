@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Selesaikan pesanan SmartCafe: isi kontak, pilih cara terima, dan bayar tanpa akun.">
+  <meta name="theme-color" content="#12100d">
+  <title>Selesaikan pesanan · SmartCafe</title>
+  <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <div data-site-header></div>
+
+  <main class="page shell" id="main">
+    <header class="page-head">
+      <h1>Selesaikan pesanan.</h1>
+      <p>Isi kontak, pilih cara terima, lalu bayar. Tidak perlu membuat akun.</p>
+    </header>
+
+    <div id="checkoutRoot" aria-live="polite"></div>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/order-ui.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

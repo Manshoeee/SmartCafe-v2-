@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Masuk ke akun SmartCafe. Akun opsional; menu dan pesanan tetap bisa diakses tanpa login.">
+  <meta name="theme-color" content="#12100d">
+  <title>Masuk · SmartCafe</title>
+  <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <div data-site-header></div>
+
+  <main class="auth-layout" id="main">
+    <div class="auth-image" aria-label="Suasana bar SmartCafe">
+      <img src="assets/img/atmosphere/barista.jpg" alt="Barista menyiapkan minuman di bar kopi" width="800" height="600">
+      <img src="assets/img/atmosphere/coffee-beans.jpg" alt="Biji kopi sangrai" width="800" height="600">
+      <img src="assets/img/atmosphere/cafe-interior.jpg" alt="Interior kedai kopi" width="800" height="600">
+      <img src="assets/img/atmosphere/espresso-bar.jpg" alt="Bar espresso di ruang gelap" width="800" height="600">
+    </div>
+
+    <section class="auth-panel" aria-labelledby="loginTitle">
+      <h1 id="loginTitle">Masuk.</h1>
+      <p class="auth-panel__sub">Akun hanya untuk menyimpan profil dan mempermudah pesanan berikutnya. Menu tetap bisa dipesan tanpa masuk.</p>
+
+      <form class="auth-form" id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" name="email" placeholder="nama@email.com" autocomplete="email" inputmode="email" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" placeholder="Password kamu" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="button button--block">Masuk ke akun</button>
+      </form>
+
+      <div class="demo-accounts">
+        <span>Akun demo untuk melihat alurnya:</span>
+        <button type="button" class="demo-credential-pill" data-email="user@smartcafe.id" data-password="user123">Pelanggan demo · user@smartcafe.id</button>
+        <button type="button" class="demo-credential-pill" data-email="admin@smartcafe.id" data-password="admin123">Admin demo · admin@smartcafe.id</button>
+      </div>
+
+      <p class="auth-switch">Belum punya akun? <a href="register.html">Buat akun</a>. Atau <a href="index.html#menu">lanjut tanpa akun</a>.</p>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/order-ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

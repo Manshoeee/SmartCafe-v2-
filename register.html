@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Buat akun SmartCafe untuk menyimpan profil dan riwayat pesanan. Akun opsional; pemesanan tanpa login tetap tersedia.">
+  <meta name="theme-color" content="#12100d">
+  <title>Buat akun · SmartCafe</title>
+  <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <div data-site-header></div>
+
+  <main class="auth-layout" id="main">
+    <div class="auth-image" aria-label="Suasana bar SmartCafe">
+      <img src="assets/img/atmosphere/coffee-beans.jpg" alt="Biji kopi yang baru disangrai" width="800" height="600">
+      <img src="assets/img/atmosphere/table.jpg" alt="Cangkir kopi di atas meja" width="800" height="600">
+      <img src="assets/img/atmosphere/barista.jpg" alt="Barista menuang susu" width="800" height="600">
+      <img src="assets/img/atmosphere/cafe-interior.jpg" alt="Interior kedai kopi" width="800" height="600">
+    </div>
+
+    <section class="auth-panel" aria-labelledby="registerTitle">
+      <h1 id="registerTitle">Buat akun.</h1>
+      <p class="auth-panel__sub">Akun menyimpan nama, nomor WhatsApp, dan mempermudah pesanan berikutnya. Data hanya tersimpan di browser ini.</p>
+
+      <form class="auth-form" id="registerForm" novalidate>
+        <div class="field">
+          <label for="registerName">Nama lengkap</label>
+          <input type="text" id="registerName" name="name" placeholder="Nama kamu" autocomplete="name" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="registerEmail">Email</label>
+            <input type="email" id="registerEmail" name="email" placeholder="nama@email.com" autocomplete="email" inputmode="email" required>
+          </div>
+          <div class="field">
+            <label for="registerPhone">WhatsApp</label>
+            <input type="tel" id="registerPhone" name="phone" placeholder="08xxxxxxxxxx" autocomplete="tel" inputmode="tel" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="registerPassword">Password</label>
+          <input type="password" id="registerPassword" name="password" placeholder="Minimal 6 karakter" autocomplete="new-password" minlength="6" required>
+        </div>
+        <div class="field">
+          <label for="registerConfirmPassword">Ulangi password</label>
+          <input type="password" id="registerConfirmPassword" name="confirmPassword" placeholder="Ulangi password" autocomplete="new-password" minlength="6" required>
+        </div>
+        <button type="submit" class="button button--block">Buat akun</button>
+      </form>
+
+      <p class="auth-switch">Sudah punya akun? <a href="login.html">Masuk</a>. Atau <a href="index.html#menu">lanjut tanpa akun</a>.</p>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/order-ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
